@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOST SIGNAL: 07 — ทดสอบภาพ</title>
+<style>
+  html,body{margin:0;height:100%;background:#05060b;color:#a0b8cb;font:16px/1.5 "Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  canvas{image-rendering:pixelated;display:block;touch-action:none}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 12px}
+  button{font:inherit;color:#c6d6df;background:#121a2c;border:1px solid #2a3e5d;padding:8px 14px;cursor:pointer;min-height:44px;user-select:none;touch-action:none}
+  button:hover{border-color:#486688} button:focus-visible{outline:2px solid #3cc4c9}
+  button[aria-pressed=true]{background:#12444f;border-color:#3cc4c9;color:#e8f0f0}
+</style>
+</head>
+<body>
+<canvas id="c" width="480" height="270"></canvas>
+<div class="bar">
+  <button id="l" aria-label="เดินซ้าย">◀</button>
+  <button id="r" aria-label="เดินขวา">▶</button>
+  <button id="p" aria-pressed="false">ตัดไฟ (1)</button>
+  <button id="h" aria-pressed="false">Stability ต่ำ (2)</button>
+</div>
+<script>
+const W=480,H=270,ROOM=768,FEET=207,FW=64,FH=104,FOOT=97,MINX=40,MAXX=722;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const load=n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(n));i.src=n+'.png'});
+const key={},hist=[];
+let x=190,dir=1,dist=0,rest=0,dark=false,low=false,flick=0,cam=0;
+const btn=(id,on,off)=>{const b=document.getElementById(id);b.onpointerdown=on;if(off)for(const e of['pointerup','pointerleave','pointercancel'])b.addEventListener(e,off);return b};
+btn('l',()=>key.l=1,()=>key.l=0);btn('r',()=>key.r=1,()=>key.r=0);
+const bp=document.getElementById('p'),bh=document.getElementById('h');
+const power=()=>{dark=!dark;flick=.7;bp.setAttribute('aria-pressed',dark)},sanity=()=>{low=!low;bh.setAttribute('aria-pressed',low)};
+bp.onclick=power;bh.onclick=sanity;
+const map={ArrowLeft:'l',a:'l',A:'l','ฟ':'l',ArrowRight:'r',d:'r',D:'r','ก':'r'};
+addEventListener('keydown',e=>{if(map[e.key]){key[map[e.key]]=1;e.preventDefault()}else if(!e.repeat&&e.code==='Digit1')power();else if(!e.repeat&&e.code==='Digit2')sanity()});
+addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=0});
+addEventListener('blur',()=>{key.l=key.r=0});
+function fit(){const d=devicePixelRatio||1,s=Math.max(1,Math.floor(Math.min(innerWidth*d/W,(innerHeight*d-150)/H)));cv.style.width=W*s/d+'px';cv.style.height=H*s/d+'px'}
+addEventListener('resize',fit);fit();
+const dust=Array.from({length:34},(_,i)=>({x:(i*97)%ROOM,y:66+(i*53)%130,s:2+(i%5),p:i}));
+Promise.all(['medbay_normal','medbay_dark','player_normal','player_dark'].map(load)).then(([rn,rd,pn,pd])=>{
+  // silhouette of the player, for the shadow that does not keep up
+  const sil=document.createElement('canvas');sil.width=pn.width;sil.height=pn.height;
+  const s=sil.getContext('2d');s.drawImage(pn,0,0);s.globalCompositeOperation='source-in';s.fillStyle='#05060b';s.fillRect(0,0,sil.width,sil.height);
+  const sprite=(img,f,px,d)=>{g.save();g.translate(Math.round(px)-cam,FEET-FOOT);g.scale(d,1);g.drawImage(img,f*FW,0,FW,FH,-FW/2,0,FW,FH);g.restore()};
+  let last=performance.now();
+  function loop(now){
+    const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
+    const mv=(key.r?1:0)-(key.l?1:0);let f;
+    if(mv){const nx=Math.max(MINX,Math.min(MAXX,x+mv*50*dt));dist+=Math.abs(nx-x);x=nx;dir=mv;rest=0;f=Math.floor(dist/5)%12}
+    else{rest+=dt;f=12+Math.floor(rest*1.6)%4}
+    hist.push({t,x,dir,f});while(hist.length&&hist[0].t<t-1.3)hist.shift();
+    cam=Math.round(Math.max(0,Math.min(ROOM-W,x-W/2+dir*0)));
+    flick=Math.max(0,flick-dt);
+    let isDark=dark;if(flick>0&&Math.sin(flick*70)>.1)isDark=!isDark;
+    if(!dark&&Math.sin(t*.9)*Math.sin(t*2.3)>.93)isDark=Math.sin(t*60)>0;
+    g.globalAlpha=1;g.drawImage(isDark?rd:rn,-cam,0);
+    // MNEMOS breathes
+    g.globalCompositeOperation='lighter';g.globalAlpha=.10+.08*Math.sin(t*1.7);g.fillStyle='#22909a';
+    for(const q of[30,22,14]){g.beginPath();g.arc(453-cam,116,q,0,7);g.fill()}
+    // drifting dust
+    g.fillStyle='#7d9bb6';
+    for(const d of dust){const dx=(d.x+t*d.s)%ROOM,dy=d.y+Math.sin(t*.4+d.p)*6;g.globalAlpha=(isDark?.12:.28)*(.5+.5*Math.sin(t*.7+d.p*2));g.fillRect(Math.round(dx)-cam,Math.round(dy),1,1)}
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;
+    if(low&&hist.length){const o=hist[0];g.globalAlpha=.62;sprite(sil,o.f,o.x-(o.dir*10),o.dir);g.globalAlpha=1}
+    g.globalAlpha=.4;g.fillStyle='#05060b';g.fillRect(Math.round(x)-14-cam,FEET-1,28,2);g.fillRect(Math.round(x)-10-cam,FEET+1,20,1);g.globalAlpha=1;
+    sprite(isDark?pd:pn,f,x,dir);
+    if(low){ // torn scanlines
+      if(Math.sin(t*3.1)*Math.sin(t*7.7)>.55){const y=Math.floor((Math.sin(t*41)*.5+.5)*230);g.drawImage(cv,0,y,W,9,Math.round(Math.sin(t*90)*7),y,W,9)}
+      g.globalAlpha=.10+.05*Math.sin(t*2);g.fillStyle='#382257';g.fillRect(0,0,W,H);g.globalAlpha=1}
+    requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+}).catch(e=>{document.body.append('โหลดภาพไม่ได้: '+e.message)});
+</script>
+</body>
+</html>

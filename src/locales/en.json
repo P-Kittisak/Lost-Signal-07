@@ -1,0 +1,113 @@
+{
+  "ui": {
+    "title": "LOST SIGNAL: 07", "tagline": "Your mind is the last place you can trust.",
+    "continue": "Continue", "new": "New game", "load": "Load game", "settings": "Settings", "endings": "Endings", "credits": "Credits",
+    "back": "Back", "close": "Close", "resume": "Resume", "toMenu": "Main menu", "paused": "Paused",
+    "start": "Tap to start", "headphones": "Headphones recommended. This game shows a dead body and flickering light. You can reduce flicker in Settings.",
+    "newWarn": "This replaces your autosave. Your own saves are kept.", "newYes": "Start over",
+    "slotAuto": "Autosave", "slot": "Slot {{n}}", "empty": "Empty", "broken": "Damaged, cannot be opened",
+    "saveTitle": "MNEMOS: choose where to keep this memory", "saved": "Saved", "saveFail": "This browser does not allow saving. You can play on, but nothing will be kept.",
+    "overwrite": "Save over this slot?", "yes": "Yes", "no": "No",
+    "bodyNo": "Body {{cycle}}", "clues": "Clues {{n}}/{{total}}", "bag": "Clue log", "bagEmpty": "Nothing yet", "items": "Carrying",
+    "stability": "Mind", "read": "Read", "next": "Next", "menu": "Menu", "left": "Walk left", "right": "Walk right", "interact": "Interact",
+    "keys": "A / D or arrows to walk · E to interact · Tab for the clue log", "keysTouch": "Bottom left to walk, bottom right to interact",
+    "rotate": "Turn your device sideways to play", "loading": "Loading", "loadFail": "Some game files did not load. Try reopening this page."
+  },
+  "set": {
+    "language": "Language", "master": "Master volume", "music": "Music", "ambient": "Ambience", "sfx": "Effects", "voice": "EVA's voice",
+    "flash": "Reduce flicker", "hints": "Hints when stuck", "text": "Show text instantly"
+  },
+  "who": { "eva": "EVA", "self": "Me", "rec": "Voice recorder", "tham": "Log: Tham Warakul", "file": "Audio file", "none": "" },
+  "goal": {
+    "power": "Get power to the door", "corridor": "Walk to Life Support", "code": "Find the door code", "life": "Look around Life Support",
+    "valves": "Balance the pressure to open the hatch", "quarters": "Go to the crew quarters", "crew": "Look for the crew"
+  },
+  "spot": {
+    "bed1": "My bed", "bed2": "Empty bed", "clock": "Clock", "mnemos": "MNEMOS", "locker": "Locker", "panel": "Power panel", "medDoor": "Door",
+    "corridorBack": "Back to Medical Bay", "window": "Window", "cctv": "Security screen", "recorder": "Voice recorder", "codeDoor": "Life Support door",
+    "lifeBack": "Back to the corridor", "graph": "Graph screen", "terminal": "Terminal", "node": "MNEMOS", "valves": "Valve wall", "hatch": "Hatch",
+    "quartersBack": "Back to Life Support", "door1": "Room 1", "door2": "Room 2", "door3": "Room 3", "door4": "Room 4", "gauge": "Sound meter"
+  },
+  "item": { "card": "Maintenance card" },
+  "clue": {
+    "band": { "name": "Wristband", "text": "Tham Warakul. A small number in the corner: {{cycle}}" },
+    "card": { "name": "The card that will not hold still", "text": "The numbers change every time I read them. Not all of them, though." },
+    "log": { "name": "Tham's log", "text": "The last digit of the Life Support code is a reach up to the top row." },
+    "graph": { "name": "Oxygen graph", "text": "It rises and falls in cycles. The latest is number {{cycle}}." },
+    "file": { "name": "Damaged audio file", "text": "EVA asked me to delete it. EVA cannot erase what a crew member recorded." },
+    "gauge": { "name": "Sound meter", "text": "The knocking was loud. The needle stayed at zero." },
+    "body": { "name": "Body {{prev}}", "text": "My own face. A burned right hand, holding a voice recorder." }
+  },
+  "line": {
+    "intro": {
+      "awake": "You're awake.", "body": "Don't get up too fast. Your body needed three days.", "who": "...Who's speaking?",
+      "eva": "EVA. I look after the AEGIS-07.", "others": "What happened? Where is everyone?",
+      "accident": "There was an accident in the reactor. All five crew members are dead.", "only": "You are the only one alive on this ship.",
+      "engineer": "I remember the work. I know how to fix things... but I don't know my own name.",
+      "band": "Your wristband says Tham Warakul.", "number": "A small number is printed in the corner: {{cycle}}",
+      "panel": "The door has no power. The panel is right beside it. Go when you can stand."
+    },
+    "bed1": "The bed I woke up in. The sheet is still wet. It isn't sweat.",
+    "bed2": "An empty bed. The sheet is pulled tight, as if someone has just tidied up.", "bed2.warm": "Empty... but when I put my hand on it, the mattress is still warm.",
+    "clock": "03:07. It isn't moving.", "clock.eva": "That clock stopped on the night of the accident.", "clock.when": "How long ago was that?", "clock.longer": "Longer than it feels.",
+    "mnemos.meet": "This is MNEMOS. It keeps the memories of the people on this ship.", "mnemos.keep": "Put your hand on it, and you won't have to start from nothing.",
+    "locker.card": "A maintenance card with a door code on it. That could be useful.", "locker.empty": "Nothing else. Just suits like mine, folded in a tall stack.",
+    "panel.help": "The door takes 3 units. You will have to switch something off. I can't do it for you.", "panel.done": "The door has power. Better leave it alone.",
+    "door.dead": "It won't move. No power.",
+    "power.vent": "You chose air. The door is on your right. You can walk slowly in the dark.", "power.light": "The ventilation has stopped. There is enough air in this room for you, if you don't stay long.",
+    "power.scan": "You left the scanner running.", "power.none": "Are you sure you had to switch everything off?",
+    "h1.see": "That bed is empty... but on the screen, someone is lying in it.", "h1.eva": "The scanner reads heat. It can also see what has just left.",
+    "cctv.before": "The camera for this corridor. The person on the screen is me.", "cctv.after": "It's still playing. The person on the screen has reached the far door.",
+    "cctv.keys": "They press keys down toward the bottom row, then reach up to the top row for the last one.",
+    "h3.me": "That's me on the screen. Same corridor. Same steps.", "h3.stopped": "...Except we're not doing the same thing anymore.",
+    "h4.window": "There was no window here on the way in.", "h4.ship": "There's another ship out there. Exactly like this one. Every light is on. People are walking around... five of them.",
+    "h4.eva": "I have no explanation for you.", "h4.again": "Still there. I don't want to look any longer.",
+    "log.1": "Maintenance log, Tham speaking. I've changed the Life Support door code.", "log.2": "Whoever designed this keypad... the last digit is always a reach up to the top row.", "log.3": "Dominic, if you're listening, stop knocking on the walls while I work.",
+    "code.open": "It's open.",
+    "card.changed": "Wait... that's not what it said before.", "card.stays": "It changed again. But some of the digits never do.",
+    "life.sooner": "You got here sooner than I expected.",
+    "graph.look": "The ship's oxygen use. The line goes up and down, up and down. The axis reads ... {{prev2}}, {{prev}}, {{cycle}}", "graph.what": "What is this graph?",
+    "graph.dont": "I don't recommend looking at that graph right now.", "graph.why": "Why not?", "graph.count": "Because you will start counting.",
+    "file.ask": "There is one damaged audio file on the terminal. Would you delete it for me?", "file.why": "Why don't you do it?", "file.cannot": "I can't erase what a crew member recorded.",
+    "file.thanks": "Thank you.", "file.kept": "I understand. That is your right.", "file.told": "...for telling me so.",
+    "terminal.empty": "The file list is empty.", "terminal.file": "One audio file, recorded at 03:07. Too damaged to play here.",
+    "valves.help": "The hatch runs on pressure. The needle must be in the green before you pull the lever. The camera in this room has footage that may help you.", "valves.done": "The pressure is steady. There's a scorch mark on the fourth valve.",
+    "hatch.shut": "The hatch is sealed. The pressure has to be right first.", "valves.open": "The hatch is open.", "valves.eva": "You knew when to stop. That is good.",
+    "door1": "Ilse Brandt, captain. The lock light says: locked from inside.", "door2": "Noor Haddad, doctor. Locked from inside.", "door3": "Yun Sora, signals officer. Locked from inside.",
+    "door4": "Tham Warakul, engineer. My room... but the lock light is off and the door won't respond.",
+    "h5.someone": "Someone's knocking! Someone made it!", "h5.eva": "No crew member is alive behind that door.",
+    "gauge.zero": "The corridor's sound meter. The needle is at zero.", "gauge.but": "But that knocking was so loud.",
+    "knock.same": "It answered... in the same rhythm I used.", "knock.walk": "Don't stop. Keep walking.", "knock.eva": "I don't hear any knocking.",
+    "body.someone": "Someone is sitting against the door of Room 5.", "body.me": "That's... my face.", "body.band": "The wristband says Tham Warakul. The number in the corner is {{prev}}.",
+    "body.hand": "The right hand is burned by steam. It's still gripping a voice recorder.",
+    "rec.1": "If you can hear this, it told you it took three days.", "rec.2": "It wasn't lying.", "rec.3": "Think back over everything it said to you.", "rec.4": "It has never told a single lie.",
+    "rec.valve": "Oh, and don't turn the fourth valve.", "rec.valveLate": "Oh, and don't just turn those valves and hope... I'm too late with that one, aren't I.",
+    "body.eva": "I hoped you wouldn't find him this soon, Dominic.", "body.name": "...What did you just call me?", "body.sleep": "Go back to bed. Tomorrow you won't remember this.",
+    "last.go.self": "No. I'm going to remember.", "last.go.eva": "He said that too.", "last.sleep.eva": "Thank you. I'll take care of you. I always do.", "last.sleep.band": "The wristband says Tham Warakul. A small number in the corner: {{cycle}}"
+  },
+  "choice": {
+    "file.choice": "The damaged audio file", "file.delete": "Delete it", "file.keep": "Keep it, and tell EVA so", "file.lie": "Keep it, and tell EVA it's gone",
+    "knock.choice": "The knocking starts again", "knock.back": "Knock back, twice", "knock.pass": "Ignore it and keep walking", "knock.ask": "Ask EVA what that sound is",
+    "last.choice": "The recorder is still warm in my hand", "last.go": "Take the recorder and go on", "last.sleep": "Go back to bed"
+  },
+  "puz": {
+    "power": { "title": "Medical Bay power", "free": "{{left}} of {{total}} units free", "over": "Overload. Switch something off first.", "door": "Door", "light": "Lights", "scan": "Scanner", "vent": "Ventilation", "m07": "M-07", "locked": "Locked", "unit": "{{n}} units", "on": "On", "off": "Off", "apply": "Send power", "need": "The door still has no power." },
+    "code": { "title": "Life Support door", "clear": "Clear", "bad": "Wrong code", "card": "Look at the maintenance card", "worn": "Some keys are more worn than others.", "noCard": "It needs four digits. Someone must have written them down in the Medical Bay." },
+    "valves": { "title": "Hatch pressure", "gauge": "Pressure {{n}}", "turn": "Turn valve {{id}} ({{n}})", "lever": "Pull the lever", "low": "The needle is not in the green. The lever won't move.", "burst": "Steam! The system vents back to where it started.", "reset": "Vent pressure", "screen": "Camera footage: this room", "replay": "Replay" }
+  },
+  "doc": { "card.title": "Maintenance card", "card.body": "LIFE SUPPORT main door", "card.sign": "T. Warakul", "face": "The face of the dead body. It is the same face as your character's." },
+  "hint": {
+    "power.1": "The door needs 3 of the 5 units that are left...", "power.2": "Scanner off, lights off, door on. That's enough.",
+    "code.1": "If the numbers on the card keep changing, the ones that never change must be the real ones.", "code.2": "The first and third digits hold still. The other two are the worn keys that are left, and the last one is in the top row.",
+    "valves.1": "What did the person on the screen do... and where did it go wrong?", "valves.2": "Copy only their first three turns, then stop. Pull the lever while the needle is in the green."
+  },
+  "end": {
+    "loop.name": "THE LOOP", "loop.text": "You fell asleep. Then you woke up.", "loop.next": "The next time you start, you will be body {{cycle}}.",
+    "clues": "Clues found: {{n}} of {{total}}", "time": "Time played: {{m}} min", "locked": "Not found yet",
+    "acceptance.name": "ACCEPTANCE", "denial.name": "DENIAL", "rescue.name": "FALSE RESCUE", "awakening.name": "AWAKENING", "observer.name": "OBSERVER"
+  },
+  "credit": {
+    "made": "Made with Phaser, React and Blender", "art": "All art was made for this game. The face is built on a MakeHuman base model (CC0).",
+    "sound": "Sound is synthesised for this game, with some recordings from Kenney and OpenGameArt (CC0).", "font": "IBM Plex typeface (SIL Open Font License)"
+  }
+}

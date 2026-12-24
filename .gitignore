@@ -1,0 +1,7 @@
+node_modules
+dist
+art/out
+art/__pycache__
+test-results
+playwright-report
+.playwright-mcp

@@ -1,0 +1,8 @@
+{
+"ui": { "chapters": ["เลือกบท","Chapters"], "chapterN": ["บทที่ {{n}}","Chapter {{n}}"], "chapterStart": ["เล่นต่อจากต้นบท ด้วยสิ่งที่คุณเลือกไว้","Starts at the beginning of the chapter, with the choices you had made"], "notYet": ["ยังไปไม่ถึง","Not reached yet"], "found": ["ฉากจบ {{n}} จาก 6","Endings: {{n}} of 6"], "again": ["กลับไปก่อนตัดสินใจ","Go back to before the choice"], "air": ["อากาศ","Air"], "reality": ["ความจริง","Reality"], "hold": ["กดค้าง","Hold"] },
+"title": { "1": ["ตื่น","Awakening"], "2": ["ลูกเรือที่ถูกลืม","Forgotten Crew"], "3": ["ความทรงจำที่ไม่ใช่ของฉัน","False Memories"], "4": ["อีกฝั่ง","The Other Side"], "5": ["ความจริงสุดท้าย","Last Reality"] },
+"puz": { "rods.nochart": ["แผนผังบนแผงแตกหมดแล้ว อาจยังเห็นได้จากที่อื่นในห้องนี้","The chart on the desk is shattered. Maybe it can still be seen somewhere else in this room."] },
+"end": {
+"acceptance.text": ["คุณไม่ใช่ใครในห้าคนนั้น คุณเป็นคนแรกที่พูดประโยคนี้ออกมา และส่งมันกลับบ้าน","You are none of the five. You were the first to say so, and you sent it home."], "denial.text": ["ทุกคนอยู่ครบ กาแฟยังอุ่น และไม่มีอะไรให้ต้องจำ","Everyone is here. The coffee is warm. There is nothing you need to remember."], "rescue.text": ["คุณเปิดประตูให้เสียงของตัวเอง","You opened the door to your own voice."],
+"awakening.text": ["ไม่มีใครอยู่บนยานอีกแล้ว ไม่มีใครอยู่คนเดียวอีกแล้ว","There is no one on the ship any more. No one is alone any more."], "observer.text": ["ตลอดเวลาที่ผ่านมา มีคนเดียวที่มองเห็นยานทั้งลำจากด้านข้าง","All this time, only one person has seen the whole ship from the side."] }
+}

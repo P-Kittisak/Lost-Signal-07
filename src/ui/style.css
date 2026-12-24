@@ -37,6 +37,12 @@ button { font: inherit; color: inherit; }
 .dialog { background: var(--deep); border: 1px solid var(--line); padding: 1rem 1.3rem 1.2rem; width: fit-content; min-width: min(420px, 100%); max-width: min(100%, 34em); display: grid; gap: .8rem; max-height: calc(100dvh - 24px); overflow: auto; }
 .dialog.wide { max-width: 100%; } .dialog.wide > p, .dialog.wide .clues { max-width: 42em; }
 .dialog:focus { outline: none; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+/* no taller than the title, so nothing moves when it appears in the middle of a puzzle */
+.btn.hintbtn { border-color: var(--eva); color: var(--bright); white-space: nowrap; } .top .hintbtn { min-height: 0; padding: 0 .8em; font-size: .9em; flex: none; } .hintbtn kbd { margin-left: .6em; } .hintbtn.new { animation: glow 1.6s infinite; } @keyframes glow { 50% { background: var(--eva2); } }
+.hints { display: grid; gap: .6rem; } .hints p { border-left: 2px solid var(--eva); padding-left: .8em; color: var(--bright); }
+.steps { margin: 0; padding-left: 1.4em; color: var(--bright); }
+.fullbtn { display: none; } .fullbtn svg { width: 18px; height: 18px; flex: none; } .corner { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
 .dialog h2 { font-size: 1.1em; font-weight: 600; color: var(--bright); } .dialog h3 { font-size: .9em; font-weight: 600; color: var(--dim); }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; } .stack { display: grid; gap: .5rem; }
 .slots, .endings, .clues { display: grid; gap: .45rem; }
@@ -68,6 +74,7 @@ input[type="range"] { accent-color: var(--eva); width: 100%; min-height: 28px; }
 kbd { font: 500 .85em "IBM Plex Mono", monospace; border: 1px solid var(--line2); padding: 0 .5em; }
 .keys { position: fixed; bottom: max(7vh, 26px); left: 0; right: 0; text-align: center; color: var(--dim); } .with-touch, .touch { display: none; }
 @media (pointer: coarse) {
+  .btn.fullbtn { display: flex; align-items: center; justify-content: center; gap: .6em; } .menu nav .fullbtn { justify-content: start; }
   .with-touch { display: inline; } .with-keys, kbd { display: none; }
   .touch { position: fixed; inset: auto max(18px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
   .touch div { display: flex; gap: 10px; }
@@ -130,15 +137,16 @@ kbd { font: 500 .85em "IBM Plex Mono", monospace; border: 1px solid var(--line2)
 .pieces { display: flex; gap: .4rem; justify-content: center; } .piece { width: 74px; height: 88px; padding: 6px; color: #3cc4c9; } .piece svg { width: 100%; height: 100%; }
 
 .rotate { display: none; }
-@media (orientation: portrait) and (max-width: 640px) { .rotate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--ink); padding: 2rem; text-align: center; font-size: 1.2em; } }
+@media (orientation: portrait) and (max-width: 640px) { .rotate { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 1.2rem; background: var(--ink); padding: 2rem; text-align: center; font-size: 1.2em; } }
 @media (max-height: 480px) { :root { font-size: 14px; } .dialog { padding: .6rem 1rem; gap: .45rem; } .menu nav { gap: .3rem; grid-template-columns: 1fr 1fr; } .menu { grid-template-columns: 1fr 1fr; gap: .5rem 4vw; padding-block: 3vh; } .btn { min-height: 40px; } .speech .box { min-height: 4.6em; } .toast { top: 3.6rem; }
   /* low screens: text and buttons beside the picture, so its buttons stay big enough for a thumb */
   .dialog.puzzle { grid-template-columns: auto 14.4rem; gap: 0 1rem; align-items: start; max-width: 100%; }
   .dialog.puzzle .closeup { grid-area: 1 / 1 / 4 / 2; } .dialog.puzzle > :not(.closeup, .labels) { grid-column: 2; } .dialog.puzzle > :not(.closeup, .labels, .row:last-child) { margin-bottom: .45rem; }
   .dialog.puzzle { grid-template-rows: repeat(10, auto) 1fr; align-content: start; } .dialog.puzzle .closeup { grid-row: 1 / 12; } .dialog.puzzle .labels { grid-area: 1 / 1 / 12 / 2; margin: calc(var(--pic) + .1rem) 0 0; }
+  .top { gap: .4rem; } .top .hintbtn { min-height: 32px; margin-block: -5px; padding-inline: .5em; }
   .tray { min-height: auto; justify-content: start; } .cupbtn .cup { --z: .8px; } .cupbtn { min-height: 36px; padding: 0 .5em 0 .2em; } .said { min-height: auto; } .piece { width: 32px; height: 52px; padding: 2px; min-height: 0; } .pieces { justify-content: start; gap: .2rem; } .dialog.puzzle .row.tight { display: flex; justify-content: start; } .row.tight .btn { padding-inline: .5em; min-height: 36px; } .btn.glyph { width: 40px; }
   .order { grid-template-columns: 1fr 1.1fr; gap: .8rem; } .order section { gap: .25rem; } .order li { grid-template-columns: 1em 1fr 40px 40px; } .order li .btn { min-height: 34px; } .order li { padding-block: 0; } .order ol { gap: .2rem; } .foot .btn { min-height: 32px; } .drawer { padding: .2em .6em; } .drawers { gap: .3rem; } .air { top: 3.6rem; } .air i { width: 110px; } .end > div { gap: .35rem; }
   .dialog.puzzle .status { text-align: left; min-height: auto; } .order section { font-size: .92em; } .order section .status { text-align: left; } .order h3 { display: none; } .words { font-size: .86em; line-height: 1.3; gap: .1rem 1.2rem; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } .dialog.puzzle .row:not(.tight) { display: flex; flex-wrap: wrap; gap: .35rem; } .dialog.puzzle .row:not(.tight) .btn { flex: 1 1 auto; padding-inline: .6em; min-width: 0; }
   .drawer { line-height: 1.26; } .order section .row .btn { min-height: 38px; } .endings { grid-template-columns: repeat(3, 1fr); gap: .5rem; font-size: .9em; line-height: 1.35; } .endings img, .endings i { aspect-ratio: 5 / 2; } .end > div { padding-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .more.on, .face img { animation-duration: .01s; } }
+@media (prefers-reduced-motion: reduce) { .hintbtn.new { animation: none; background: var(--eva2); } .more.on, .face img { animation-duration: .01s; } }

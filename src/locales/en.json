@@ -15,7 +15,7 @@
   },
   "set": {
     "language": "Language", "master": "Master volume", "music": "Music", "ambient": "Ambience", "sfx": "Effects", "voice": "EVA's voice",
-    "flash": "Reduce flicker", "hints": "Hints when stuck", "text": "Show text instantly"
+    "flash": "Reduce flicker", "hints": "Hint button after 3 minutes stuck", "text": "Show text instantly"
   },
   "who": { "eva": "EVA", "self": "Me", "rec": "Voice recorder", "tham": "Log: Tham Warakul", "file": "Audio file", "none": "" },
   "goal": {

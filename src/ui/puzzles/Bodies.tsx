@@ -16,7 +16,7 @@ export function BodiesPuzzle() {
     play('locker'); setEmpty([...empty, n]); setNote(t('puz.bodies.wrong', { n }));
   };
   return (
-    <Dialog title={t('puz.bodies.title')} onClose={advance} wide>
+    <Dialog title={t('puz.bodies.title')} onClose={advance} wide hint>
       <div className="words">{[1, 2, 3, 4].map((n) => <q key={n}>{t(`puz.bodies.e${n}`)}</q>)}</div>
       <div className="drawers">
         {bodies(last).map((b) => (

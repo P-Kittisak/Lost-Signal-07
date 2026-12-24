@@ -7,8 +7,9 @@ import type { Chapter } from '../core/state';
 import { CLUES, cluesFound, objective, ROOMS } from '../data';
 import { input, release } from '../game/input';
 import { bodyVars } from '../i18n';
-import { advance, choose, openCard, save, toMenu, useStore } from '../store';
-import { Button, Dialog, SettingsForm, SlotList, useSaves } from './common';
+import { advance, choose, hintNow, openCard, openHint, readHint, save, toMenu, useStore } from '../store';
+import { FullButton } from './fullscreen';
+import { Button, Dialog, HintButton, SettingsForm, SlotList, useSaves } from './common';
 import { BandsPuzzle } from './puzzles/Bands';
 import { BodiesPuzzle } from './puzzles/Bodies';
 import { CodePuzzle } from './puzzles/Code';
@@ -38,7 +39,9 @@ export function Play() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const s = useStore.getState();
-      if (e.repeat || s.wait) return;
+      if (e.repeat) return;
+      if (e.code === 'KeyH') { release(); openHint(); }
+      if (s.wait) return;
       if (e.key === 'Escape' && !s.panel) { release(); useStore.setState({ panel: 'pause' }); }
       if (e.key === 'Tab' && !s.panel) { e.preventDefault(); release(); useStore.setState({ panel: 'bag' }); }
     };
@@ -55,8 +58,10 @@ export function Play() {
           {game.reality < 100 && <Meter label={t('ui.reality')} value={game.reality} low={0} kind="real" />}
         </div>
         <div className="tools">
+          <HintButton disabled={!free} />
           <Button aria-label={t('ui.bag')} disabled={!free} onClick={() => useStore.setState({ panel: 'bag' })}>{t('ui.clues', { n: cluesFound(game).length, total: CLUES[game.chapter].length })}</Button>
           <Button disabled={!free} onClick={() => useStore.setState({ panel: 'pause' })}>{t('ui.menu')}</Button>
+          <FullButton disabled={!free} />
         </div>
       </div>
       {air !== null && wait?.t !== 'title' && <div className={`air ${air < 25 ? 'thin' : ''}`} role="meter" aria-label={t('ui.air')} aria-valuenow={Math.ceil(air)} aria-valuemin={0} aria-valuemax={ROOMS[game.room].air}><span>{t('ui.air')}</span><i><b style={{ width: `${(100 * air) / (ROOMS[game.room].air ?? 1)}%` }} /></i><output>{Math.ceil(air)}</output></div>}
@@ -69,6 +74,7 @@ export function Play() {
       {wait?.t === 'doc' && wait.id === 'card' && <Card />}
       {wait?.t === 'doc' && wait.id !== 'card' && <Picture key={wait.id} id={wait.id} />}
       {wait?.t === 'save' && <SaveBox />}
+      {panel === 'hint' && <HintBox />}
       {panel === 'bag' && <Bag />}
       {panel === 'pause' && <Pause />}
       {panel === 'settings' && <Dialog title={t('ui.settings')} onClose={() => useStore.setState({ panel: 'pause' })}><SettingsForm /><div className="row"><Button onClick={() => useStore.setState({ panel: 'pause' })}>{t('ui.back')}</Button></div></Dialog>}
@@ -96,12 +102,25 @@ function TitleCard({ n }: { n: Chapter }) {
   return <div className="titlecard" role="status" onClick={advance}><p>{t('ui.chapterN', { n })}</p><h1>{t(`title.${n}`)}</h1></div>;
 }
 
-/** News of a clue waits behind an open window; a hint is wanted exactly there. */
+/** The hints that may be read by now. The plainer one stays closed until it is asked for. */
+function HintBox() {
+  const { t } = useTranslation(); const s = useStore(); const { topic, ready, total } = hintNow(s);
+  const shown = Math.min(ready, s.hintsRead[topic] ?? 1); const close = () => useStore.setState({ panel: null });
+  return (
+    <Dialog title={t('ui.hint')} onClose={close}>
+      <div className="hints" aria-live="polite">{[1, 2].slice(0, shown).map((n) => <p key={n}>{t(`hint.${topic}.${n}`)}</p>)}</div>
+      {shown === ready && ready < total && <p className="dim">{t('ui.hintLater')}</p>}
+      <div className="row">{shown < ready && <Button onClick={() => readHint(topic, shown + 1)}>{t('ui.hintMore')}</Button>}<Button primary autoFocus onClick={close}>{t('ui.close')}</Button></div>
+    </Dialog>
+  );
+}
+
+/** News of a clue waits behind an open window; news of a hint is wanted exactly there. */
 function Toast({ id, covered }: { id: string; covered: boolean }) {
   const { t } = useTranslation(); const game = useStore((s) => s.game);
   const [on, setOn] = useState(true);
-  useEffect(() => { const n = setTimeout(() => setOn(false), id.startsWith('hint') ? 9000 : 4200); return () => clearTimeout(n); }, [id]);
-  return on ? <div className={`toast ${covered && !id.startsWith('hint') ? 'off' : ''}`} role="status">{t(id, bodyVars(game))}</div> : null;
+  useEffect(() => { const n = setTimeout(() => setOn(false), id === 'ui.hintReady' ? 7000 : 4200); return () => clearTimeout(n); }, [id]);
+  return on ? <div className={`toast ${covered && id !== 'ui.hintReady' ? 'off' : ''}`} role="status">{t(id, bodyVars(game))}</div> : null;
 }
 
 function Controls({ near }: { near: string | null }) {

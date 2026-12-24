@@ -6,6 +6,7 @@ import type { Chapter, GameState } from '../core/state';
 import { ALL_CLUES } from '../data';
 import { bodyVars } from '../i18n';
 import { load, loadChapter, startNew, toMenu, useStore } from '../store';
+import { FullButton } from './fullscreen';
 import { Button, Dialog, SettingsForm, SlotList, useSaves } from './common';
 
 export function Menu() {
@@ -29,6 +30,7 @@ export function Menu() {
         <Button onClick={() => setPage('endings')}>{t('ui.endings')}</Button>
         <Button onClick={() => setPage('settings')}>{t('ui.settings')}</Button>
         <Button onClick={() => setPage('credits')}>{t('ui.credits')}</Button>
+        <FullButton words />
       </nav>
       <footer>{t('ui.bodyNo', { cycle: meta.nextCycle })} · {t('ui.found', { n: meta.endings.length })}</footer>
       {page === 'new' && <Dialog title={t('ui.new')} onClose={back}><p>{t('ui.newWarn')}</p><div className="row"><Button primary onClick={startNew}>{t('ui.newYes')}</Button><Button onClick={back}>{t('ui.back')}</Button></div></Dialog>}

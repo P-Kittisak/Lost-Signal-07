@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { bus } from './bus';
 import { begin, run, type Action, type Emit, type EndId, type Trigger, type Wait } from './core/engine';
+import { hintsReady, spend, type Stuck } from './core/hints';
 import { chapterSlot, loadMeta, readChapter, readSave, saveMeta, writeSave, type Meta, type Slot } from './core/save';
 import { newGame, type GameState } from './core/state';
 import { objective, ROOMS, USED } from './data';
@@ -10,7 +11,7 @@ import i18n from './i18n';
 import { loadSettings, storeSettings, type Settings } from './settings';
 
 export type Screen = 'splash' | 'menu' | 'play' | 'end';
-export type Panel = null | 'pause' | 'bag' | 'settings';
+export type Panel = null | 'pause' | 'bag' | 'settings' | 'hint' | 'full';
 
 interface Store {
   screen: Screen; panel: Panel; game: GameState;
@@ -20,13 +21,15 @@ interface Store {
   /** Seconds of air left, in the one room where that matters. */
   air: number | null;
   toast: { key: string; n: number } | null;
+  /** Time spent without getting on, and how many hints have been opened, by goal or puzzle. */
+  stuck: Stuck; hintsRead: Record<string, number>;
   ended: EndId | null; meta: Meta; settings: Settings; canSave: boolean;
   /** Changes whenever the scene has to be rebuilt from `game`. */
   session: number;
 }
 
 export const useStore = create<Store>(() => ({
-  screen: 'splash', panel: null, game: newGame(), wait: null, rest: [], near: null, air: null, toast: null, ended: null,
+  screen: 'splash', panel: null, game: newGame(), wait: null, rest: [], near: null, air: null, toast: null, stuck: {}, hintsRead: {}, ended: null,
   meta: { endings: [], nextCycle: 107 }, settings: loadSettings(), canSave: true, session: 0,
 }));
 const { getState: get, setState: set } = useStore;
@@ -117,7 +120,19 @@ export function openCard() {
 export const place = (x: number, dir: 1 | -1) => set({ game: { ...get().game, x, dir } });
 
 // ---- time, position and hints
-let goal = ''; let stuck = 0;
+/** The hints for what the player is looking at: the open puzzle, or else the goal. */
+export function hintNow(s: Store): { topic: string; ready: number; total: number } {
+  const topic = s.wait?.t === 'puzzle' ? s.wait.id : objective(s.game);
+  const total = [1, 2].filter((n) => i18n.exists(`hint.${topic}.${n}`)).length;
+  return { topic, total, ready: s.settings.hints ? hintsReady(s.stuck, topic, total) : 0 };
+}
+export function openHint() {
+  const s = get(); const { topic, ready } = hintNow(s);
+  if (!ready || s.panel || (s.wait && s.wait.t !== 'puzzle')) return;
+  set({ panel: 'hint', toast: null, hintsRead: { ...s.hintsRead, [topic]: Math.max(1, s.hintsRead[topic] ?? 0) } });
+}
+export const readHint = (topic: string, n: number) => set({ hintsRead: { ...get().hintsRead, [topic]: n } });
+
 /** The air in a sealed room runs out only while the player is free to leave. */
 function breathe(seconds: number) {
   const { air, wait } = get();
@@ -127,19 +142,14 @@ function breathe(seconds: number) {
 }
 
 export function tick(seconds: number, x: number, dir: 1 | -1) {
-  const g = get().game;
-  set({ game: { ...g, x, dir, playTime: g.playTime + seconds } });
+  const s = get(); const g = s.game; const before = hintNow(s).ready;
+  set({ game: { ...g, x, dir, playTime: g.playTime + seconds }, stuck: spend(s.stuck, objective(g), s.wait?.t === 'puzzle' ? s.wait.id : null, seconds) });
+  if (!before && hintNow(get()).ready) toast('ui.hintReady');
   breathe(seconds);
-  const now = objective(g);
-  if (now !== goal) { goal = now; stuck = 0; return; }
-  const was = stuck; stuck += seconds;
-  if (!get().settings.hints || !i18n.exists(`hint.${goal}.1`)) return;
-  if (was < 180 && stuck >= 180) toast(`hint.${goal}.1`);
-  if (was < 360 && stuck >= 360) toast(`hint.${goal}.2`);
 }
 
 // ---- screens
-export const open = (game: GameState) => { clearTimeout(timer); ticket++; goal = ''; set({ screen: 'play', panel: null, game, wait: null, rest: [], near: null, ended: null, toast: null, air: ROOMS[game.room].air ?? null, session: get().session + 1 }); };
+export const open = (game: GameState) => { clearTimeout(timer); ticket++; set({ screen: 'play', stuck: {}, hintsRead: {}, panel: null, game, wait: null, rest: [], near: null, ended: null, toast: null, air: ROOMS[game.room].air ?? null, session: get().session + 1 }); };
 export async function boot() { set({ meta: await loadMeta() }); }
 export function startNew() {
   const first = begin(newGame(get().meta.nextCycle), INTRO)!;

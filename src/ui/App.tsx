@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { startAudio, play } from '../audio/audio';
 import { createGame, fitScale } from '../game/Game';
 import { useStore } from '../store';
+import { canFull, FullButton, FullHelp } from './fullscreen';
 import { End, Menu } from './Menu';
 import { Play } from './Play';
 
@@ -10,6 +11,7 @@ export function App() {
   const { t } = useTranslation();
   const holder = useRef<HTMLDivElement>(null);
   const screen = useStore((s) => s.screen);
+  const help = useStore((s) => s.panel === 'full');
   const [ready, setReady] = useState<'no' | 'yes' | 'failed'>('no');
 
   useEffect(() => {
@@ -33,10 +35,12 @@ export function App() {
           <small>{t('ui.headphones')}</small>
         </button>
       )}
+      {screen === 'splash' && <div className="corner"><FullButton words /></div>}
       {screen === 'menu' && <Menu />}
       {screen === 'play' && <Play />}
       {screen === 'end' && <End />}
-      <div className="rotate" role="status"><p>{t('ui.rotate')}</p></div>
+      {help && <FullHelp />}
+      <div className="rotate" role="status"><p>{t('ui.rotate')}</p>{canFull() && <FullButton words />}</div>
     </>
   );
 }

@@ -18,7 +18,7 @@ export function OrderPuzzle() {
     play('keybad', 0.6); setNote(t('puz.order.no', { names: objections(order).map((c) => t(crewKey(c))).join(', ') }));
   };
   return (
-    <Dialog title={t('puz.order.title')} onClose={advance} wide>
+    <Dialog title={t('puz.order.title')} onClose={advance} wide hint>
       <div className="order">
         <ol>
           {order.map((n, i) => {

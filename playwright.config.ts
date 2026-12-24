@@ -7,5 +7,6 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 810 } }, testMatch: /desktop/ },
     { name: 'phone', use: { ...devices['iPhone 14 landscape'] }, testMatch: /phone/ },
+    { name: 'android', use: { ...devices['Pixel 7 landscape'] }, testMatch: /android/ },
   ],
 });

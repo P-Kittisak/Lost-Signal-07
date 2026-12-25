@@ -8,6 +8,7 @@
 | โครงหน้าของร่าง 106 และหน้าในหน้าต่างบทที่ 2 (`art/head_cc0.glb`) | MakeHuman ปรับหน้า ผม และแสงเอง | CC0 |
 | เสียงส่วนใหญ่และเพลงทั้งสามชิ้น รวมถึงเสียงพูด "มา" และ "อย่ามา" | สังเคราะห์เองด้วย `tools/build-sounds.mjs` | ของเกมนี้ |
 | `locked` `locker` `unlock` และเสียงอื่นที่นำมาจาก Project_9: `breath` `inhale` `switch` `page` `item` | ผสมและดัดแปลงจากเสียงด้านล่าง บางไฟล์สังเคราะห์เพิ่ม | CC0 |
+| ตัวอย่างเกม (`public/assets/video/`) | ตัดจากภาพและเสียงของเกม เสียงเพิ่มสังเคราะห์เองด้วย `promo/sound.js` | ของเกมนี้ |
 | ไอคอนเกม (`public/icon-*.png`) | วาดเองด้วย `tools/icons.mjs` | ของเกมนี้ |
 | ฟอนต์ IBM Plex Sans Thai และ IBM Plex Mono | IBM ผ่านแพ็กเกจ `@fontsource` | SIL Open Font License 1.1 |
 

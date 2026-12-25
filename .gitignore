@@ -5,3 +5,5 @@ art/__pycache__
 test-results
 playwright-report
 .playwright-mcp
+promo/out
+promo/*.mp4

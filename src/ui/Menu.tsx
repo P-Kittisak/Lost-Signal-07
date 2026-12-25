@@ -6,6 +6,7 @@ import type { Chapter, GameState } from '../core/state';
 import { ALL_CLUES } from '../data';
 import { bodyVars } from '../i18n';
 import { load, loadChapter, startNew, toMenu, useStore } from '../store';
+import { startFilm } from './Film';
 import { FullButton } from './fullscreen';
 import { Button, Dialog, SettingsForm, SlotList, useSaves } from './common';
 
@@ -29,6 +30,7 @@ export function Menu() {
         <Button onClick={() => setPage('chapters')}>{t('ui.chapters')}</Button>
         <Button onClick={() => setPage('endings')}>{t('ui.endings')}</Button>
         <Button onClick={() => setPage('settings')}>{t('ui.settings')}</Button>
+        <Button onClick={startFilm}>{t('ui.film')}</Button>
         <Button onClick={() => setPage('credits')}>{t('ui.credits')}</Button>
         <FullButton words />
       </nav>

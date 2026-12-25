@@ -27,6 +27,10 @@ button { font: inherit; color: inherit; }
 .splash .mark { font: 500 clamp(64px, 14vw, 150px)/1 "IBM Plex Mono", monospace; color: var(--red); }
 .splash strong { font-weight: 600; font-size: 1.3em; color: var(--bright); } .splash small { color: var(--dim); max-width: 34em; font-size: .85em; }
 
+.film { position: fixed; inset: 0; z-index: 40; background: #000; } .film.off { visibility: hidden; pointer-events: none; }
+.film video { width: 100%; height: 100%; object-fit: contain; display: block; } .film p { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+.film .btn { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); background: #121a2ccc; } .film kbd { margin-left: .7em; }
+
 .menu { position: fixed; inset: 0; background: linear-gradient(90deg, #05060be0, #05060b66 60%, #05060bb3); display: grid; grid-template: 1fr auto / minmax(0, 1.25fr) minmax(240px, .75fr); gap: 1rem 6vw; padding: max(5vh, env(safe-area-inset-top)) max(7vw, env(safe-area-inset-right)) max(3vh, env(safe-area-inset-bottom)) max(7vw, env(safe-area-inset-left)); align-items: center; }
 .menu h1 { font: 500 clamp(30px, 6.4vw, 104px)/1.02 "IBM Plex Mono", monospace; letter-spacing: -.04em; color: var(--bright); }
 .menu header p { margin-top: .8em; color: var(--dim); font-size: 1.15em; max-width: 24em; }

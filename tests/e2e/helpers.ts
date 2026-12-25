@@ -18,7 +18,9 @@ export function watch(page: Page) {
   return errors;
 }
 
+export const seenFilm = (page: Page) => page.addInitScript(() => localStorage.setItem('lost-signal-07.film', '1'));
 export async function open(page: Page, fast = 6) {
+  await seenFilm(page);
   await page.goto('/');
   await page.evaluate((k) => (window as Any).__ls.fast(k), fast);
   const start = page.locator('.splash.splash:is(button)');

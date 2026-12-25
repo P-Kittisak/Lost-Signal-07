@@ -15,6 +15,15 @@ const shots = new Map<string, Howl>();
 const loops = new Map<string, { howl: Howl; channel: Channel; level: number }>();
 let started = false;
 let hushUntil = 0;
+let held = false;
+
+/** Nothing of the game is heard while the trailer plays. */
+export function quiet(on: boolean) {
+  held = on; Howler.mute(on || document.hidden);
+  // comes back over a second instead of all at once
+  const rise = (k: number) => { if (held) return; Howler.volume(useStore.getState().settings.master * k); if (k < 1) setTimeout(rise, 90, Math.min(1, k + 0.1)); };
+  rise(0);
+}
 
 const gain = (c: Channel) => useStore.getState().settings[c];
 const shot = (id: string) => { let h = shots.get(id); if (!h) { h = new Howl({ src: [path(`${id}.mp3`)] }); shots.set(id, h); } return h; };
@@ -85,5 +94,5 @@ export function startAudio() {
     if (s.settings !== p.settings) { apply(); scenery(150); }
     if (s.screen !== p.screen || s.game.room !== p.game.room || s.session !== p.session) scenery();
   });
-  document.addEventListener('visibilitychange', () => Howler.mute(document.hidden));
+  document.addEventListener('visibilitychange', () => Howler.mute(held || document.hidden));
 }

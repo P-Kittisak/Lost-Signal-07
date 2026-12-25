@@ -23,13 +23,15 @@ interface Store {
   toast: { key: string; n: number } | null;
   /** Time spent without getting on, and how many hints have been opened, by goal or puzzle. */
   stuck: Stuck; hintsRead: Record<string, number>;
+  /** The trailer is on the screen, over the menu. */
+  film: boolean;
   ended: EndId | null; meta: Meta; settings: Settings; canSave: boolean;
   /** Changes whenever the scene has to be rebuilt from `game`. */
   session: number;
 }
 
 export const useStore = create<Store>(() => ({
-  screen: 'splash', panel: null, game: newGame(), wait: null, rest: [], near: null, air: null, toast: null, stuck: {}, hintsRead: {}, ended: null,
+  screen: 'splash', panel: null, game: newGame(), wait: null, rest: [], near: null, air: null, toast: null, stuck: {}, hintsRead: {}, film: false, ended: null,
   meta: { endings: [], nextCycle: 107 }, settings: loadSettings(), canSave: true, session: 0,
 }));
 const { getState: get, setState: set } = useStore;

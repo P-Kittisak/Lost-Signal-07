@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { startAudio, play } from '../audio/audio';
 import { createGame, fitScale } from '../game/Game';
 import { useStore } from '../store';
+import { Film, firstTime, startFilm } from './Film';
 import { canFull, FullButton, FullHelp } from './fullscreen';
 import { End, Menu } from './Menu';
 import { Play } from './Play';
@@ -11,6 +12,7 @@ export function App() {
   const { t } = useTranslation();
   const holder = useRef<HTMLDivElement>(null);
   const screen = useStore((s) => s.screen);
+  const film = useStore((s) => s.film);
   const help = useStore((s) => s.panel === 'full');
   const [ready, setReady] = useState<'no' | 'yes' | 'failed'>('no');
 
@@ -24,7 +26,7 @@ export function App() {
     return () => { removeEventListener('ls-ready', yes); removeEventListener('ls-loaderror', failed); removeEventListener('resize', fit); game.destroy(true); };
   }, []);
 
-  const start = () => { startAudio(); play('sync', 0.6); useStore.setState({ screen: 'menu' }); };
+  const start = () => { startAudio(); if (firstTime()) startFilm(); else play('sync', 0.6); useStore.setState({ screen: 'menu' }); };
   return (
     <>
       <div className={`stage at-${screen}`} ref={holder} aria-hidden="true" />
@@ -36,10 +38,11 @@ export function App() {
         </button>
       )}
       {screen === 'splash' && <div className="corner"><FullButton words /></div>}
-      {screen === 'menu' && <Menu />}
+      {screen === 'menu' && !film && <Menu />}
       {screen === 'play' && <Play />}
       {screen === 'end' && <End />}
       {help && <FullHelp />}
+      <Film preload={ready === 'yes'} />
       <div className="rotate" role="status"><p>{t('ui.rotate')}</p>{canFull() && <FullButton words />}</div>
     </>
   );

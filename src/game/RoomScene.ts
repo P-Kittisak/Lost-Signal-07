@@ -24,7 +24,7 @@ const LAMP = { cyan: 0x3cc4c9, red: 0xbf3138 };
 /** Where the command centre lies in the picture of the whole ship (art/pictures.py, end_observer). */
 const CROSS = { x: 1014, y: -22, w: 2700, h: 708 };
 /** Tests may walk faster; players never do. */
-export const pace = { k: 1, x: 0, arm: { x: 0, dir: 1 as 1 | -1 } };
+export const pace = { k: 1, x: 0, cam: 0, arm: { x: 0, dir: 1 as 1 | -1 } };
 
 export class RoomScene extends Phaser.Scene {
   private room: RoomId = 'medbay';
@@ -225,7 +225,8 @@ export class RoomScene extends Phaser.Scene {
 
     const from = this.player.x;
     if (mv) {
-      const x = Phaser.Math.Clamp(from + mv * SPEED * pace.k * dt, room.min, room.max);
+      const step = SPEED * pace.k * dt; // never past the thing that was tapped, however slow the picture is
+      const x = Phaser.Math.Clamp(from + mv * (this.target ? Math.min(step, Math.abs(this.target.x - from)) : step), room.min, room.max);
       if (x === from) this.target = null;
       this.walked += Math.abs(x - from) / Math.sqrt(pace.k); this.player.x = x; this.player.setFlipX(mv < 0); this.rest = 0;
       const beat = Math.floor((this.walked / STEP) * 2 + 0.5);
@@ -249,7 +250,7 @@ export class RoomScene extends Phaser.Scene {
     // camera
     const want = Phaser.Math.Clamp((this.look ?? x + dir * 18) - W / 2, 0, room.width - W);
     this.camX += (want - this.camX) * Math.min(1, dt * (this.look === null ? 4 : 2.2) * Math.max(1, pace.k / 2));
-    this.cameras.main.setScroll(Math.round(this.camX), 0);
+    pace.cam = Math.round(this.camX); this.cameras.main.setScroll(pace.cam, 0);
 
     this.glows(t, dt);
     if (this.room === 'corridor') this.security(dt, mv, frame, dir, busy);
